@@ -91,6 +91,9 @@ plugins:
   - offline
   - search
 
+hooks:
+  - hooks/publications.py
+
 markdown_extensions:
   - abbr
   - attr_list
@@ -141,6 +144,7 @@ markdown_extensions:
       permalink: "\ue157"
 
 extra_javascript:
+  - javascripts/webmcp.js
   - javascripts/copyright-year.js
   - javascripts/external-links.js # open outbound links in a new tab
   - javascripts/news.js # expandable news thumbnails + image lightbox

@@ -1,0 +1,15 @@
+# Wei GENG's academic homepage
+
+> Wei GENG is a doctoral researcher and Ph.D. candidate. His research focuses on accelerating networked systems with edge computing.
+
+## Profile and research
+
+- [Homepage](https://wgeng.site/): The homepage contains Wei's biography, research interests, and recent news.
+- [Public profile (JSON-LD)](https://wgeng.site/profile.json): This file provides Wei's public email, position, and affiliations.
+- [Publications](https://wgeng.site/papers/index.html): This page links to individual papers, PDFs, and citations.
+- [Publication catalog (JSON)](https://wgeng.site/publications.json): This file provides citation details, BibTeX entries, and abstracts or summaries for the papers listed on the site.
+- [Teaching and supervision](https://wgeng.site/teaching/index.html): This page lists courses and supervised theses.
+
+## WebMCP
+
+- [WebMCP tools](https://wgeng.site/): With WebMCP enabled, a browser agent can call the site's two read-only tools. The get_profile tool takes no arguments and returns Wei's public profile. The search_publications tool takes an optional query string and returns matching papers with their BibTeX entries, or all papers if the query is empty.

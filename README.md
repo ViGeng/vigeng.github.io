@@ -19,6 +19,25 @@ Build a production copy into `site/` (and catch broken links/refs):
 mkdocs build --strict
 ```
 
+## Agent access
+
+The site serves an [agent guide](docs/llms.txt), a [public profile](docs/profile.json), and a publication catalog at `/publications.json`. MkDocs builds the catalog from the paper pages in the site navigation and uses their citation metadata, abstracts or summaries, PDF links, and BibTeX entries.
+
+The site provides two read-only WebMCP tools in browsers with WebMCP enabled.
+
+- `get_profile` takes no arguments and returns the public name, position, email, affiliations, and homepage URL.
+- `search_publications` accepts an optional `query` string. It matches keywords in paper titles, authors, venues, dates, DOIs, and abstracts or summaries. An empty query returns the full catalog. Each result with a BibTeX entry includes it in the `bibtex` field.
+
+To try both tools locally, follow the [Chrome instructions for enabling WebMCP](https://developer.chrome.com/docs/ai/webmcp#local-webmcp). On Chrome 155 or newer, open the site served by `mkdocs serve` and run this in the DevTools console.
+
+```js
+const tools = await document.modelContext.getTools();
+const profile = tools.find(({ name }) => name === "get_profile");
+const publications = tools.find(({ name }) => name === "search_publications");
+console.log(await document.modelContext.executeTool(profile, {}));
+console.log(await document.modelContext.executeTool(publications, { query: "offloading" }));
+```
+
 ## Deployment
 
 Pushing to `master` triggers `.github/workflows/main.yml`, which runs
@@ -30,6 +49,8 @@ GitHub Pages serves that branch at the `wgeng.site` domain (`docs/CNAME`).
 ```
 docs/                 page content (docs_dir)
   index.md            home page — pulls in the includes below
+  llms.txt            guide to the site for agents
+  profile.json        public contact and affiliation details
   papers/             one page per publication (+ the PDFs)
   teaching/           teaching & supervision
   figures/            images, logos, favicon, profile photo
@@ -41,6 +62,7 @@ includes/             Markdown partials injected via pymdownx.snippets
 overrides/            theme overrides (custom_dir)
   main.html           injects Open Graph / Twitter + Google Scholar citation meta
   partials/copyright.html
+hooks/publications.py generates the JSON publication catalog at build time
 mkdocs.yml            site config, nav, theme, plugins, extensions
 requirements.txt      pinned Python dependencies
 ```
