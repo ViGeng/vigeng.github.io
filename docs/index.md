@@ -5,6 +5,8 @@ keywords: Wei Geng, edge computing, networked systems, selective offloading, TUM
 
 # **Wei GENG**
 
+[For agents: public data and read-only tools](agents.md)
+
 <!-- Recent News block — content lives in includes/news.md (edit there to add items) -->
 --8<-- "news.md"
 

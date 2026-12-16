@@ -4,12 +4,13 @@
 
 ## Profile and research
 
-- [Homepage](https://wgeng.site/): The homepage contains Wei's biography, research interests, and recent news.
-- [Public profile (JSON-LD)](https://wgeng.site/profile.json): This file provides Wei's public email, position, and affiliations.
-- [Publications](https://wgeng.site/papers/index.html): This page links to individual papers, PDFs, and citations.
-- [Publication catalog (JSON)](https://wgeng.site/publications.json): This file provides citation details, BibTeX entries, and abstracts or summaries for the papers listed on the site.
-- [Teaching and supervision](https://wgeng.site/teaching/index.html): This page lists courses and supervised theses.
+- [Homepage](https://wgeng.site/): Biography, research interests, and recent news.
+- [Public profile (JSON-LD)](https://wgeng.site/profile.json): Public contact and affiliation details.
+- [Publications](https://wgeng.site/papers/index.html): Selected papers, PDFs, and citations.
+- [Publication catalog (JSON)](https://wgeng.site/publications.json): Citation details, links, BibTeX, and abstracts or summaries for selected papers on this site; not a complete bibliography. Cite the paper's URL or DOI. The catalog_revision is a content fingerprint, not a timestamp.
+- [Teaching and supervision](https://wgeng.site/teaching/index.html): Courses and supervised theses.
 
-## WebMCP
+## Agent access and related tools
 
-- [WebMCP tools](https://wgeng.site/): With WebMCP enabled, a browser agent can call the site's two read-only tools. The get_profile tool takes no arguments and returns Wei's public profile. The search_publications tool takes an optional query string and returns matching papers with their BibTeX entries, or all papers if the query is empty.
+- [For agents](https://wgeng.site/agents.html): Static JSON needs no browser. With WebMCP enabled, the site also offers get_profile and search_publications. These are browser tools, not a remote MCP server.
+- [Venue Rank](https://wgeng.site/venue-rank/): Separate project for conference and journal ranking lookups.

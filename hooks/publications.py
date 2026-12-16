@@ -1,5 +1,6 @@
 """Export the papers in the site navigation as a static JSON catalog."""
 
+import hashlib
 import json
 import posixpath
 import re
@@ -64,5 +65,18 @@ def on_nav(nav, *, config, files):
 
         publications.append(paper)
 
-    catalog = json.dumps({"publications": publications}, ensure_ascii=False, indent=2)
+    # A content identifier is stable across builds and does not imply the
+    # author's publications were updated or checked at build time.
+    encoded = json.dumps(publications, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    revision = hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+    catalog = json.dumps(
+        {
+            "schema_version": 1,
+            "catalog_scope": "selected_papers_on_personal_site",
+            "catalog_revision": f"sha256:{revision}",
+            "publications": publications,
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
     files.append(File.generated(config, "publications.json", content=catalog + "\n"))
