@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Wei GENG",
+  "jobTitle": "Doctoral researcher and Ph.D. candidate",
+  "email": "wei.geng@tum.de",
+  "url": "https://wgeng.site/",
+  "affiliation": [
+    {
+      "@type": "Organization",
+      "name": "Chair of Connected Mobility, Technical University of Munich (TUM)",
+      "url": "https://www.ce.cit.tum.de/cm/home/"
+    },
+    {
+      "@type": "Organization",
+      "name": "SPEAR Lab, TU Delft",
+      "url": "https://spearlab.nl/people"
+    }
+  ]
+}

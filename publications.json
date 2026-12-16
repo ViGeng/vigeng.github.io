@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "catalog_scope": "selected_papers_on_personal_site",
+  "catalog_revision": "sha256:5408f5131a7d2478922f6db2ad290038de79c158de6d73130cb07bb750d47e10",
+  "publications": [
+    {
+      "title": "SMOOTH: Scalable Multitask Offloading with Backbone Sharing",
+      "authors": [
+        "Geng, Wei",
+        "Su, Xiang",
+        "Mohan, Nitinder",
+        "Ott, Jörg",
+        "Hui, Pan"
+      ],
+      "url": "https://wgeng.site/papers/smooth.html",
+      "publication_date": "2026",
+      "venue": "2026 IFIP Networking Conference (IFIP Networking)",
+      "doi": "10.23919/IFIPNetworking70592.2026.11578439",
+      "first_page": "1",
+      "last_page": "10",
+      "pdf_url": "https://wgeng.site/papers/ifip-networking26-smooth.pdf",
+      "abstract": "Intelligent mobile applications are often constrained by limited on-device hardware and by the latency and bandwidth overhead of cloud-based offloading. Offloading computation-intensive deep learning (DL) tasks to edge servers can mitigate these challenges. However, existing systems struggle to scale as the numbers of tasks and users grow. This limitation stems from a fundamental conflict: Requests in edge settings are typically sparse, heterogeneous, and demand immediate processing to minimize latency. However, GPUs operate most efficiently on dense, homogeneous batches, a condition that edge traffic rarely provides. Most existing approaches, including cloud-oriented solutions like Multi-Instance GPU (MIG), fail to resolve this tension because edge devices typically lack the advanced features available in high-end cloud GPUs. This paper contributes SMOOTH, a scalable multitask offloading system that introduces a Sparsity-to-Density Abstraction to resolve this conflict. By decomposing deep learning models into a shared backbone and lightweight task-specific heads, SMOOTH transforms sparse, heterogeneous request streams into dense, homogeneous computation blocks amenable to efficient batching. This allows highly efficient cross-task batching without prohibitive accumulation delays. To further optimize responsiveness, SMOOTH employs a compute-lightweight (O(1)), sparsity-aware adaptive scheduler that dynamically balances inference throughput and end-to-end (E2E) latency based on queue dynamics. Our evaluations demonstrate up to 2.21x higher throughput, 45% lower memory usage, and up to 82% reduced latency across diverse arrival patterns compared to baselines.",
+      "bibtex": "@inproceedings{geng2026smooth,\n  author    = {Geng, Wei and Su, Xiang and Mohan, Nitinder and Ott, J{\\\"o}rg and Hui, Pan},\n  title     = {{SMOOTH}: Scalable Multitask Offloading with Backbone Sharing},\n  booktitle = {2026 IFIP Networking Conference (IFIP Networking)},\n  address   = {Lugano, Switzerland},\n  month     = may,\n  year      = {2026},\n  pages     = {1--10},\n  doi       = {10.23919/IFIPNetworking70592.2026.11578439}\n}\n"
+    },
+    {
+      "title": "Budget-Adaptive Routing: Skipping the Weak When the Strong Answers Anyway",
+      "authors": [
+        "Geng, Wei",
+        "Mohan, Nitinder",
+        "Ott, Jörg"
+      ],
+      "url": "https://wgeng.site/papers/bgt-ada.html",
+      "publication_date": "2026",
+      "venue": "ACM SIGCOMM Workshop on Networks for AI Computing (NAIC '26)",
+      "doi": "10.1145/3789240.3828740",
+      "first_page": "1",
+      "last_page": "9",
+      "pdf_url": "https://wgeng.site/papers/sigcomm-naic26-bgt-ada.pdf",
+      "abstract": "Edge-cloud inference collaborations are often designed with a routing estimator that decides whether to offload each frame from weak models at the edge to stronger models in the cloud. Existing systems place the routing estimator after the weak detector, so the weak forward pass still runs even on frames that are later offloaded. In this paper, we argue that this weak-conditioned design can be suboptimal when the offload budget varies. First, we present a competitive weak-skipping estimator (0.153 GFLOPs, ~29× lighter than the weak detector at 4.49 GFLOPs) that extracts routing signal from raw pixels, outperforming the common after-weak placement weak-conditioned baselines. Second, we show that neither weak-skipping nor weak-conditioned placement dominates across the full operating curve, and we propose budget-adaptive routing, which selects between them by offload budget via two offline-tuned thresholds. On PASCAL VOC, our budget-adaptive router traces the upper accuracy envelope of both fixed placements across the operating range. Our method reduces per-frame latency by up to 19.1 ms (~30% lower at ρ=0.9). Besides outperforming SOTA methods, it is surprisingly stronger than the strong model (+1.7 pp over the strong model's peak mAP) at some operating points with far less compute.",
+      "bibtex": "@inproceedings{geng2026budget,\n  author    = {Geng, Wei and Mohan, Nitinder and Ott, J{\\\"o}rg},\n  title     = {Budget-Adaptive Routing: Skipping the Weak When the Strong Answers Anyway},\n  booktitle = {ACM SIGCOMM Workshop on Networks for AI Computing (NAIC '26)},\n  address   = {Denver, CO, USA},\n  month     = aug,\n  year      = {2026},\n  numpages  = {9},\n  doi       = {10.1145/3789240.3828740}\n}\n",
+      "attachments": [
+        {
+          "label": "Slides",
+          "url": "https://wgeng.site/papers/sigcomm-naic26-bgt-ada-slides.pdf"
+        }
+      ]
+    },
+    {
+      "title": "KUT: Towards Lightweight On-path Network Assessment for Edge Orchestration",
+      "authors": [
+        "Geng, Wei",
+        "Altas, Oguz Kagan",
+        "Guzman, David",
+        "Bartolomeo, Giovanni",
+        "Mohan, Nitinder",
+        "Ott, Jörg"
+      ],
+      "url": "https://wgeng.site/papers/kut.html",
+      "publication_date": "2025",
+      "venue": "Proceedings of the 21st International Conference on emerging Networking EXperiments and Technologies (CoNEXT '25)",
+      "doi": "10.1145/3765515.3771746",
+      "first_page": "9",
+      "last_page": "11",
+      "pdf_url": "https://wgeng.site/papers/conext25-poster-KUT-paper.pdf",
+      "summary": "Edge computing brings computation closer to devices, but current network assessment tools fall short: active probes (e.g., iPerf) saturate bandwidth and starve co-located services, while passive monitors (e.g., Wireshark) cannot predict performance under specific traffic patterns. Neither approach accurately assesses service compatibility. We present KUT, a lightweight, on-path network assessment tool that performs periodic and proactive assessments without interfering with production workloads. KUT uses qualitative traffic modeling rather than full trace replay, capturing key traffic characteristics by modeling fundamental parameters (packet size and transmission timing) to provide meaningful insights with minimal computational cost and network overhead, keeping CPU usage below 20% even at 1000 Mbps. It supports configurable traffic patterns (burst, ramp-up/down, sinusoidal, constant) and can simulate video streaming, VoIP, and file transfers. KUT follows a modular two-layer (control and data) containerized design for easy deployment in heterogeneous edge environments. Preliminary results on Raspberry Pi 4B nodes show that KUT maintains under 10% CPU overhead below 100 Mbps and under 20% at 1000 Mbps, and reveals mutual interference when co-locating burst and constant flows, offering critical insights for service placement decisions. Future work includes hybrid eBPF-based monitoring, orchestrator integration (KubeEdge, K3S, Oakestra), and datacenter evaluation.",
+      "bibtex": "@inproceedings{geng2025poster,\n  title     = {Poster: KUT: Towards Lightweight On-path Network Assessment for Edge Orchestration},\n  author    = {Geng, Wei and Altas, Oguz Kagan and Guzman, David and Bartolomeo, Giovanni and Mohan, Nitinder and Ott, J{\\\"o}rg},\n  booktitle = {Proceedings of the 21st International Conference on emerging Networking EXperiments and Technologies},\n  pages     = {9--11},\n  year      = {2025},\n  doi       = {10.1145/3765515.3771746}\n}\n",
+      "attachments": [
+        {
+          "label": "Download PDF (Poster)",
+          "url": "https://wgeng.site/papers/conext25-poster-kut.pdf"
+        }
+      ]
+    },
+    {
+      "title": "SoK: Distributed Computing in ICN",
+      "authors": [
+        "Geng, Wei",
+        "Zhang, Yulong",
+        "Kutscher, Dirk",
+        "Kumar, Abhishek",
+        "Tarkoma, Sasu",
+        "Hui, Pan"
+      ],
+      "url": "https://wgeng.site/papers/sok.html",
+      "publication_date": "2023",
+      "venue": "Proceedings of the 10th ACM Conference on Information-Centric Networking (ICN '23)",
+      "doi": "10.1145/3623565.3623712",
+      "first_page": "88",
+      "last_page": "100",
+      "pdf_url": "https://wgeng.site/papers/icn23-sok.pdf",
+      "abstract": "Information-Centric Networking (ICN), with its data-oriented operation and generally more powerful forwarding layer, provides an attractive platform for distributed computing. This paper provides a systematic overview and categorization of different distributed computing approaches in ICN encompassing fundamental design principles, frameworks and orchestration, protocols, enablers, and applications. We discuss current pain points in legacy distributed computing, attractive ICN features, and how different systems use them. This paper also provides a discussion of potential future work for distributed computing in ICN.",
+      "bibtex": "@inproceedings{geng2023sok,\n  title     = {SoK: Distributed Computing in ICN},\n  author    = {Geng, Wei and Zhang, Yulong and Kutscher, Dirk and Kumar, Abhishek and Tarkoma, Sasu and Hui, Pan},\n  booktitle = {Proceedings of the 10th ACM Conference on Information-Centric Networking},\n  pages     = {88--100},\n  year      = {2023},\n  doi       = {10.1145/3623565.3623712}\n}\n"
+    }
+  ]
+}
