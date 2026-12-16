@@ -15,6 +15,34 @@
     return { error: "Could not load " + filename + " from Wei Geng's site." };
   }
 
+  // Accept the bare identifier, DOI: prefix, and modern or legacy resolver URL.
+  // Never fetch a URL supplied in a query.
+  function normalizeDoi(value) {
+    let candidate = String(value ?? "").trim().replace(/^doi:\s*/i, "");
+    if (/^https?:\/\/(?:dx\.)?doi\.org\//i.test(candidate)) {
+      try {
+        candidate = decodeURIComponent(new URL(candidate).pathname.slice(1));
+      } catch {
+        return null;
+      }
+    }
+    return /^10\.\d{4,9}\/\S+$/i.test(candidate) ? candidate.toLowerCase() : null;
+  }
+
+  function tokenize(value) {
+    return (value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
+      .map((word) => /^(?:offload|offloads|offloaded|offloading)$/.test(word) ? "offload" : word);
+  }
+
+  function matchesPublication(paper, terms, doi) {
+    if (doi) return normalizeDoi(paper.doi) === doi;
+    const words = new Set(tokenize([
+      paper.title, ...(paper.authors ?? []), paper.venue, paper.publication_date,
+      paper.doi, paper.abstract, paper.summary,
+    ].join(" ")));
+    return terms.length > 0 && terms.every((term) => words.has(term));
+  }
+
   const tools = [
     {
       name: "get_profile",
@@ -27,13 +55,13 @@
     },
     {
       name: "search_publications",
-      description: "Finds Wei Geng's papers and returns BibTeX entries, citation details, abstracts or summaries, and links.",
+      description: "Searches selected papers on Wei Geng's website and returns citations, links, and available BibTeX or abstracts.",
       inputSchema: {
         type: "object",
         properties: {
           query: {
             type: "string",
-            description: "Keywords, author names, venue, year, or DOI. Leave empty to list all papers.",
+            description: "Whole words for topics, authors, venues, or years; or an exact DOI or DOI URL. Leave empty to list the site catalog.",
           },
         },
         additionalProperties: false,
@@ -43,18 +71,13 @@
         if (typeof query !== "string") return { error: "The query must be text." };
 
         const result = await readSiteData("publications.json", signal);
-        const terms = query.toLowerCase().match(/\S+/g);
-        if (result.error || !terms) return result;
+        if (result.error || !query.trim()) return result;
 
-        const publications = result.publications.filter((paper) => {
-          const searchableText = [
-            paper.title, ...paper.authors, paper.venue, paper.publication_date,
-            paper.doi, paper.abstract, paper.summary,
-          ].join(" ").toLowerCase();
-          return terms.every((term) => searchableText.includes(term));
-        });
+        const doi = normalizeDoi(query);
+        const terms = doi ? [] : tokenize(query);
+        const publications = result.publications.filter((paper) => matchesPublication(paper, terms, doi));
 
-        return { publications };
+        return { ...result, publications };
       },
     },
   ];

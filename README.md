@@ -21,12 +21,23 @@ mkdocs build --strict
 
 ## Agent access
 
-The site serves an [agent guide](docs/llms.txt), a [public profile](docs/profile.json), and a publication catalog at `/publications.json`. MkDocs builds the catalog from the paper pages in the site navigation and uses their citation metadata, abstracts or summaries, PDF links, and BibTeX entries.
+The site serves a [guide for agents](https://wgeng.site/agents.html)
+with links to [`llms.txt`](docs/llms.txt), a [public profile](docs/profile.json),
+and a publication catalog at `/publications.json`. These are public static files:
+clients can fetch them over HTTPS without loading the page or running JavaScript.
+The catalog covers selected papers on this site, not a complete bibliography.
+MkDocs builds the catalog from the paper pages in the site navigation and uses
+their citation metadata, abstracts or summaries, PDF links, and BibTeX entries.
+The catalog's `catalog_revision` is a content fingerprint that changes when
+the exported records change, not a publication or refresh timestamp.
 
-The site provides two read-only WebMCP tools in browsers with WebMCP enabled.
+The site also provides two read-only **WebMCP** tools in supporting browsers.
+It does not expose a remote MCP endpoint.
 
 - `get_profile` takes no arguments and returns the public name, position, email, affiliations, and homepage URL.
-- `search_publications` accepts an optional `query` string. It matches keywords in paper titles, authors, venues, dates, DOIs, and abstracts or summaries. An empty query returns the full catalog. Each result with a BibTeX entry includes it in the `bibtex` field.
+- `search_publications` accepts an optional `query` string. Leave it empty to list the catalog, use whole words for names, topics, venues, or years, or use an exact DOI (bare, `doi:`-prefixed, or a `doi.org` link). Offloading forms such as `offload` and `offloading` match alike. Cite each result's `url` (paper page) or DOI, and use `bibtex` when available.
+
+Run the WebMCP regression tests with `node --test tests/webmcp.test.cjs`.
 
 To try both tools locally, follow the [Chrome instructions for enabling WebMCP](https://developer.chrome.com/docs/ai/webmcp#local-webmcp). On Chrome 155 or newer, open the site served by `mkdocs serve` and run this in the DevTools console.
 

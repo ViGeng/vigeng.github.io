@@ -3,6 +3,9 @@ site_description: Wei GENG's personal webpage.
 site_author: "Wei GENG"
 site_url: "https://wgeng.site/"
 docs_dir: docs/
+# Linked from the homepage without adding a top-level navigation tab.
+not_in_nav: |
+  /agents.md
 repo_name: "vigeng/vigeng.github.io"
 repo_url: "https://github.com/ViGeng/vigeng.github.io"
 nav:
